@@ -1,89 +1,47 @@
-# Rayen
-# rayen - Integrated E-Commerce Platform
+# Rayen — Integrated E-Commerce Platform
 
-**rayen** is an open-source project for a full-featured e-commerce platform supporting customer and seller registration, product listing and purchasing, reviews and comments, and basic admin management.  
-The project is designed for easy setup and modern Arabic interface, and serves as a solid foundation for any custom marketplace, especially for Egyptian or Arabic markets.
+An open-source e-commerce platform with an Arabic-first, responsive
+interface, built for Egyptian and Arabic markets: customers and sellers
+register, sellers list products (images + mandatory video) that stay
+pending until an admin approves them, and buyers purchase with Visa or
+cash on delivery.
 
----
+## Features
 
-## Main Features
+- **Customer & seller registration** — sellers upload a national ID photo
+  and a personal photo; the admin is notified by email for review
+- **Product management** — multi-image + video listings, pending-review
+  status until admin approval
+- **Product pages** — gallery, video, average rating and comments;
+  only buyers who purchased can rate and comment
+- **Purchasing** — Visa or cash on delivery, with delivery address
+- **Order tracking** — visible to the seller, the customer and the admin
+- **Modern Arabic UI** — responsive, RTL-friendly
 
-- **Customer & Seller Registration:**  
-  Users can register as either customers or sellers. Sellers are required to upload a national ID photo and a personal photo. Their data is automatically sent to the admin’s email for review.
+## Tech
 
-- **Product Management:**  
-  Sellers can add products with multiple images and a mandatory video. Products remain in "pending review" status until approved by the admin.
+- Node.js 18+ backend (`project/server.js` — API and business logic)
+- MongoDB for data
+- Plain HTML/CSS front end (`public/index.html`, `public/styles.css`)
+- Gmail (App Password) for admin notifications
 
-- **Product Details Page:**  
-  On viewing a product, all product images, the product video, average rating, and customer comments are displayed.
+## Quick start
 
-- **Ratings & Comments:**  
-  Any customer who purchased a product can rate and comment. All reviews are visible to everyone.
+```bash
+npm install
+mkdir -p uploads/idcards uploads/profiles uploads/products/images uploads/products/videos
+# set the admin email / Gmail App Password variables at the top of server.js
+node server.js
+# open http://localhost:5000
+```
 
-- **Purchasing & Payment:**  
-  Buyers can purchase products by choosing a payment method (Visa or Cash on Delivery) and entering their address.
+> Security note: keep the Gmail App Password out of version control —
+> move it to an environment variable before deploying anywhere public.
 
-- **Admin Notifications:**  
-  Admin receives an email notification whenever a new seller registers, including all details and images.
+## Author
 
-- **Order Tracking:**  
-  New orders are visible to the seller (for their products), the customer, and the admin.
-
-- **Modern Arabic UI:**  
-  The interface is responsive, attractive, and fully supports Arabic.
-
----
-
-## Technical Requirements
-
-- Node.js 18+
-- MongoDB
-- Gmail account (for notifications—App Password required)
-
----
-
-## Quick Start
-
-1. Install dependencies:
-   ```
-   npm install
-   ```
-2. Create the following directories for image and video uploads (inside your project folder):
-   ```
-   uploads/idcards
-   uploads/profiles
-   uploads/products/images
-   uploads/products/videos
-   ```
-3. Edit the email and password variables at the top of `server.js`.
-4. Start the server:
-   ```
-   node server.js
-   ```
-5. Open the site at `http://localhost:5000`
-
----
-
-## Main Folders & Files
-
-- `server.js` : All back-end and API logic.
-- `public/index.html` : Main front-end homepage.
-- `public/styles.css` : Modern CSS for the front-end.
-
----
-
-## Notes
-
-- All new seller data is automatically sent to the admin’s email for review.
-- You must use a [Gmail App Password](https://myaccount.google.com/apppasswords) for sending emails.
-- You can develop the front-end with any framework (React, Vue, etc.), or use the provided HTML/CSS files directly.
-
----
+Ahmed Farag — https://bashmohandes-ahmed.github.io/
 
 ## License
 
-rayen is open-source and free to use or modify for non-commercial or educational purposes.
-
----
-
-**Good luck with your project!**
+MIT — see [LICENSE](LICENSE).
