@@ -1,46 +1,57 @@
-# Rayen — Integrated E-Commerce Platform
+# Rayen — E-Commerce Platform (prototype)
 
-An open-source e-commerce platform with an Arabic-first, responsive
-interface, built for Egyptian and Arabic markets: customers and sellers
-register, sellers list products (images + mandatory video) that stay
-pending until an admin approves them, and buyers purchase with Visa or
-cash on delivery.
+An Arabic-first e-commerce prototype for Egyptian and Arabic markets.
+What is implemented today is the account layer: customers and sellers can
+register and log in, with passwords stored as salted scrypt hashes. The
+product, order and payment flows described in earlier drafts are **not**
+implemented yet — the Mongoose schemas for products and orders exist in
+`project/server.js` as the starting point for that work.
 
-## Features
+## Implemented
 
-- **Customer & seller registration** — sellers upload a national ID photo
-  and a personal photo; the admin is notified by email for review
-- **Product management** — multi-image + video listings, pending-review
-  status until admin approval
-- **Product pages** — gallery, video, average rating and comments;
-  only buyers who purchased can rate and comment
-- **Purchasing** — Visa or cash on delivery, with delivery address
-- **Order tracking** — visible to the seller, the customer and the admin
-- **Modern Arabic UI** — responsive, RTL-friendly
+- **Registration & login** — `POST /api/signup` and `POST /api/login` with
+  input validation (email shape, password ≥ 8 characters, role whitelist),
+  duplicate-email detection, and no password material in API responses.
+  Legacy plaintext password records are upgraded to hashes on next login.
+- **Health check** — `GET /api/health` reports API and database status.
+- **Arabic RTL interface** — `public/index.html`, served by the API server,
+  with labelled forms and inline success/error messages.
+
+## Planned (not built yet)
+
+- Product listings with images/video and admin approval
+- Purchasing (Visa / cash on delivery), ratings and comments
+- Order tracking and admin email notifications
 
 ## Tech
 
-- Node.js 18+ backend (`project/server.js` — API and business logic)
+- Node.js 18+ with Express and Mongoose (`project/server.js`)
 - MongoDB for data
-- Plain HTML/CSS front end (`public/index.html`, `public/styles.css`)
-- Gmail (App Password) for admin notifications
+- Plain HTML/CSS/JavaScript front end (`public/index.html`)
 
 ## Quick start
 
 ```bash
+cd project
 npm install
-mkdir -p uploads/idcards uploads/profiles uploads/products/images uploads/products/videos
-# set the admin email / Gmail App Password variables at the top of server.js
-node server.js
+cp .env.example .env   # then set PORT / MONGODB_URI if the defaults don't fit
+npm start
 # open http://localhost:5000
 ```
 
-> Security note: keep the Gmail App Password out of version control —
-> move it to an environment variable before deploying anywhere public.
+Configuration is read from environment variables (`PORT`, `MONGODB_URI`);
+see `project/.env.example`. Never commit a filled-in `.env` file or any
+real credential.
+
+## Tests
+
+```bash
+cd project && npm test   # password hashing + signup validation
+```
 
 ## Author
 
-Ahmed Farag — https://bashmohandes-ahmed.github.io/
+Ahmed Farag — https://bashmohandes-ahmedgithubio.vercel.app
 
 ## License
 
